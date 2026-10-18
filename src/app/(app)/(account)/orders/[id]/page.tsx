@@ -15,6 +15,7 @@ import { OrderStatus } from '@/components/OrderStatus'
 import { AddressItem } from '@/components/addresses/AddressItem'
 import { formatOrderReference } from '@/utilities/orderReference'
 import { ProductReviewForm } from '@/components/forms/ProductReviewForm'
+import { CancelOrder } from '@/components/CancelOrder'
 
 type PageProps = {
   params: Promise<{ id: string }>
@@ -89,6 +90,7 @@ export default async function Order({ params, searchParams }: PageProps) {
         customer: true,
         orderCode: true,
         status: true,
+        paymentMethod: true,
         createdAt: true,
         updatedAt: true,
         shippingAddress: true,
@@ -213,6 +215,14 @@ export default async function Order({ params, searchParams }: PageProps) {
           </dd>
         </div>
       </dl>
+
+      {order.status === 'processing' && order.paymentMethod === 'cod' ? (
+        <CancelOrder
+          accessToken={accessToken || undefined}
+          email={email || undefined}
+          orderId={String(order.id)}
+        />
+      ) : null}
 
       <div className="grid gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
         {order.items ? (

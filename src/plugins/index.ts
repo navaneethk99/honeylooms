@@ -18,9 +18,7 @@ import { applyCosmeticCurrencyAdminOverrides } from '@/utilities/adminCurrencyOv
 import { cashfreeAdapter } from '@/payments/cashfree/server'
 import { codAdapter } from '@/payments/cod/server'
 import { reduceInventory } from '@/hooks/reduceInventory'
-import { sendInvoiceEmail } from '@/hooks/sendInvoiceEmail'
-import { sendOrderStatusEmail } from '@/hooks/sendOrderStatusEmail'
-import { sendAdminNotificationEmail } from '@/hooks/sendAdminNotificationEmail'
+import { sendOrderEmailsInBackground } from '@/hooks/sendOrderEmailsInBackground'
 import { getOrCreateOrderInvoice } from '@/utilities/getOrCreateOrderInvoice'
 import { calculateCartSubtotalFromStoredItems } from '@/utilities/pricing'
 import { generateOrderCode } from '@/hooks/generateOrderCode'
@@ -152,9 +150,7 @@ export const plugins: Plugin[] = [
           afterChange: [
             ...(defaultCollection?.hooks?.afterChange || []),
             reduceInventory,
-            sendInvoiceEmail,
-            sendOrderStatusEmail,
-            sendAdminNotificationEmail,
+            sendOrderEmailsInBackground,
           ],
           beforeDelete: [
             ...(defaultCollection?.hooks?.beforeDelete || []),
