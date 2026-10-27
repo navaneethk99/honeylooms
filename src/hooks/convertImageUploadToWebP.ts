@@ -2,11 +2,12 @@ import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 import { APIError } from 'payload'
-import type { CollectionBeforeOperationHook, File as PayloadFile } from 'payload'
+import type { CollectionBeforeOperationHook, File as PayloadFile, PayloadRequest } from 'payload'
 import sharp from 'sharp'
 
 const WEBP_MIME_TYPE = 'image/webp'
 const WEBP_QUALITY = 82
+type UploadFile = NonNullable<PayloadRequest['file']>
 
 const getUploadBuffer = async (file: PayloadFile): Promise<Buffer> => {
   if (file.data.length > 0) return file.data
@@ -20,7 +21,7 @@ const getWebPFilename = (filename: string): string => {
   return `${parsedFilename.name || 'image'}.webp`
 }
 
-export const convertImageFileToWebP = async (file: PayloadFile): Promise<PayloadFile> => {
+export const convertImageFileToWebP = async (file: UploadFile): Promise<UploadFile> => {
   if (!file.mimetype.toLowerCase().startsWith('image/')) return file
 
   try {
@@ -38,6 +39,9 @@ export const convertImageFileToWebP = async (file: PayloadFile): Promise<Payload
 
     return {
       ...file,
+      // Direct uploads mark the source file as already stored. This WebP must
+      // be uploaded again: the object in R2 still has the source name/bytes.
+      clientUploadContext: undefined,
       data,
       mimetype: WEBP_MIME_TYPE,
       name: getWebPFilename(file.name),
