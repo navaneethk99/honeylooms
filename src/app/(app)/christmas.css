@@ -165,7 +165,7 @@ header.site-header {
   }
 }
 
-.christmas h1 span {
+.christmas h1 span:first-child {
   display: block;
   color: #ffe5a4;
   font:
@@ -320,4 +320,20 @@ main > :is(.bg-white, .bg-background),
 main .home-page > section.bg-white,
 main .checkout.bg-white {
   background-color: transparent;
+}
+
+.christmas-word {
+  position: relative;
+  display: inline-block;
+}
+.christmas-word::before {
+  content: '';
+  position: absolute;
+  width: 0.82em;
+  height: 0.66em;
+  left: -0.26em;
+  top: -0.37em;
+  background: url('/santa-hat.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0.018em 0.018em #6a021954);
+  pointer-events: none;
 }

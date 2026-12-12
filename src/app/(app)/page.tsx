@@ -153,7 +153,7 @@ async function HomePageContent() {
       <section className="christmas">
         <div className="christmas-copy">
           <h1>
-            <span>Merry</span> Christmas
+            <span>Merry</span> <span className="christmas-word">Christmas</span>
           </h1>
           <p>Give the gift of handcrafted Indian fashion.</p>
           <Link href="/shop">
@@ -162,7 +162,7 @@ async function HomePageContent() {
         </div>
         <Image
           className="christmas-art"
-          src="/christmas.webp"
+          src="/christmas-painted.webp"
           width="1254"
           height="1254"
           preload
