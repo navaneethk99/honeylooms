@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import Link from 'next/link'
+import Image from 'next/image'
 import { connection } from 'next/server'
 import { getPayload } from 'payload'
 
@@ -149,21 +150,33 @@ async function HomePageContent() {
 
   return (
     <article className="home-page overflow-hidden bg-white text-[#24231f]">
-      {homepageBanners.length > 0 ? (
-        <section className="relative h-[calc(100svh-var(--homepage-header-height,113px)-48px)] w-full overflow-hidden md:h-[calc(100svh-var(--homepage-header-height,121px))]">
-          <HomepageBannerMedia banners={homepageBanners} />
-          <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center px-5">
-            <Link
-              className="inline-flex min-h-12 items-center justify-center gap-3 border border-[#24231f] bg-[#24231f] px-8 py-3 text-sm uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-white hover:text-[#24231f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              href="/shop"
-            >
-              Shop now
-              <ArrowUpRight aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
-        </section>
-      ) : null}
-
+      <section className="christmas">
+        <div className="christmas-copy">
+          <h1>
+            <span>Merry</span> Christmas
+          </h1>
+          <p>Give the gift of handcrafted Indian fashion.</p>
+          <Link href="/shop">
+            Shop now <ArrowUpRight aria-hidden="true" size={18} />
+          </Link>
+        </div>
+        <Image
+          className="christmas-art"
+          src="/christmas.webp"
+          width="1254"
+          height="1254"
+          preload
+          sizes="(max-width: 767px) 85vw, (max-width: 1590px) 44vw, 700px"
+          alt=""
+        />
+        <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="#f7e9dd" d="M0 42Q110 18 220 65T530 66T850 44T1160 65T1440 20V120H0Z" />
+          <path
+            fill="var(--snow)"
+            d="M0 55Q80 24 190 72T440 78Q670 6 880 43T1200 55T1440 38V120H0Z"
+          />
+        </svg>
+      </section>
       {latestProducts.length > 0 ? (
         <section id="latest-arrivals" className="px-5 py-16 md:px-10 md:py-24 lg:px-14">
           <div className="mx-auto max-w-[1500px]">
@@ -197,6 +210,21 @@ async function HomePageContent() {
             >
               Shop all new in
               <ArrowUpRight className="size-3.5" />
+            </Link>
+          </div>
+        </section>
+      ) : null}
+
+      {homepageBanners.length > 0 ? (
+        <section className="relative h-[75svh] min-h-96 w-full overflow-hidden">
+          <HomepageBannerMedia banners={homepageBanners} />
+          <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center px-5">
+            <Link
+              className="inline-flex min-h-12 items-center justify-center gap-3 border border-[#24231f] bg-[#24231f] px-8 py-3 text-sm uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-white hover:text-[#24231f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              href="/shop"
+            >
+              Shop now
+              <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
         </section>

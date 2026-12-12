@@ -100,7 +100,7 @@ export function VariantSelector({ product }: { product: Product }) {
                 <button
                   aria-disabled={!isAvailableForSale}
                   className={clsx(
-                    'px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-200 border rounded-none min-w-[3.5rem] h-10 flex items-center justify-center',
+                    'px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-200 border rounded-full min-w-[3.5rem] h-10 flex items-center justify-center',
                     isActive
                       ? 'bg-neutral-950 border-neutral-950 text-neutral-50 dark:bg-neutral-50 dark:border-neutral-50 dark:text-neutral-950'
                       : isAvailableForSale

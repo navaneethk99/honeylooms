@@ -380,15 +380,15 @@ export const CheckoutPage: React.FC = () => {
 
   if (cartIsEmpty) {
     return (
-      <div className="prose dark:prose-invert py-12 w-full items-center">
+      <div className="empty-checkout w-full text-center py-12">
         <p>Your cart is empty.</p>
-        <Link href="/search">Continue shopping?</Link>
+        <Link href="/shop">Continue shopping</Link>
       </div>
     )
   }
 
   return (
-    <div className="my-8 flex grow flex-col items-stretch justify-stretch gap-10 bg-white md:flex-row md:gap-6 lg:gap-8">
+    <div className="checkout my-8 flex grow flex-col items-stretch justify-stretch gap-10 bg-white md:flex-row md:gap-6 lg:gap-8">
       {(isInitiatingPayment || isProcessingPayment) && <LottieLoader size="full" />}
       <div className="order-2 flex basis-full flex-col justify-stretch gap-8 md:order-1 lg:basis-2/3">
         <h2 className="font-dream-orphanage text-4xl font-normal tracking-[-0.03em] text-[#24231f]">
@@ -607,9 +607,9 @@ export const CheckoutPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* UPI Option */}
             <div
-              className={`p-4 border cursor-pointer transition-all flex flex-col gap-1 ${
+              className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col gap-1 ${
                 selectedPaymentMethod === 'cashfree'
-                  ? 'border-[#D9A321] bg-[#D9A321]/5 ring-1 ring-[#D9A321]'
+                  ? 'border-secondary-foreground bg-secondary ring-1 ring-secondary-foreground'
                   : 'border-border hover:border-foreground/50'
               }`}
               onClick={() => setSelectedPaymentMethod('cashfree')}
@@ -627,9 +627,9 @@ export const CheckoutPage: React.FC = () => {
 
             {/* COD Option */}
             <div
-              className={`p-4 border cursor-pointer transition-all flex flex-col gap-1 ${
+              className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col gap-1 ${
                 selectedPaymentMethod === 'cod'
-                  ? 'border-[#D9A321] bg-[#D9A321]/5 ring-1 ring-[#D9A321]'
+                  ? 'border-secondary-foreground bg-secondary ring-1 ring-secondary-foreground'
                   : 'border-border hover:border-foreground/50'
               }`}
               onClick={() => setSelectedPaymentMethod('cod')}
@@ -680,7 +680,7 @@ export const CheckoutPage: React.FC = () => {
       </div>
 
       {!cartIsEmpty && (
-        <div className="order-1 flex h-fit basis-full flex-col gap-8 border border-[#24231f]/15 bg-white p-8 md:order-2 lg:basis-1/3 lg:pl-8">
+        <div className="order-summary order-1 flex h-fit basis-full flex-col gap-8 border border-[#24231f]/15 bg-white p-8 md:order-2 lg:basis-1/3 lg:pl-8">
           <h2 className="text-3xl font-medium">Your cart</h2>
           {cart?.items?.map((item, index) => {
             if (typeof item.product === 'object' && item.product) {

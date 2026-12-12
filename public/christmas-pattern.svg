@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 420" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+  <defs>
+    <g id="cane" stroke="#be1731">
+      <path d="M-11 20v-30a12 12 0 0 1 24 0 4 4 0 0 1-8 0 4 4 0 0 0-8 0v30a4 4 0 0 1-8 0Z"/>
+      <path d="m-11 16 8-5m-8-4 8-5m-8-4 8-5m-8-5 10-2m-4-6 6 6m6-6-3 7m8-2-7 4"/>
+    </g>
+    <g id="bell" stroke="#b47914">
+      <path d="M-16 12c10-10-1-23 16-26 17 3 6 16 16 26q3 5-2 5h-28q-5 0-2-5ZM-14 11h28M-5 17a5 5 0 0 0 10 0M-6 2q0-7 4-8"/>
+      <path stroke="#be1731" d="M0-14C-18-10-13-30 0-14c13-16 18 4 0 0Zm0 0-14 6m14-6 14 6"/>
+    </g>
+    <g id="tree" stroke="#096149">
+      <path d="M0-17-10-4h5L-14 6h6l-10 11h36L8 6h6L5-4h5ZM-3 17v5h6v-5M-7 6Q0 6 6-2M-6 13Q3 12 8 6"/>
+      <path stroke="#bd8016" d="m0-27 1.5 3.5 4 .5-3 3 .8 4-3.3-2-3.3 2 .8-4-3-3 4-.5Z"/>
+    </g>
+    <g id="gift" stroke="#be1731">
+      <path d="M-14 0v17h28V0M-17-7h34v7h-34ZM0-7c-17 0-13-19 0 0 13-19 17 0 0 0ZM-3-7v24M3-7v24"/>
+    </g>
+    <g id="flake" stroke="#096149">
+      <path id="arm" d="M0-14v28m-4-24 4 4 4-4M-4 10l4-4 4 4"/>
+      <use href="#arm" transform="rotate(60)"/>
+      <use href="#arm" transform="rotate(120)"/>
+    </g>
+    <path id="star" fill="#c98912" d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9"/>
+  </defs>
+  <g opacity=".115">
+    <use href="#cane" transform="translate(56 58) rotate(28)"/>
+    <use href="#tree" transform="translate(265 95) rotate(-12)"/>
+    <use href="#bell" transform="translate(441 49) rotate(19)"/>
+    <use href="#gift" transform="translate(170 194) rotate(-17) scale(.88)"/>
+    <use href="#cane" transform="translate(366 229) rotate(-26) scale(.91)"/>
+    <use href="#flake" transform="translate(504 164) rotate(12)"/>
+    <use href="#tree" transform="translate(64 302) rotate(11) scale(.87)"/>
+    <use href="#bell" transform="translate(225 354) rotate(-23) scale(.92)"/>
+    <use href="#flake" transform="translate(395 379)"/>
+    <use href="#gift" transform="translate(486 304) rotate(16) scale(.8)"/>
+  </g>
+  <g opacity=".19">
+    <use href="#star" x="150" y="97"/>
+    <use href="#star" x="342" y="37"/>
+    <use href="#star" x="46" y="186"/>
+    <use href="#star" x="268" y="230"/>
+    <use href="#star" x="395" y="146"/>
+    <use href="#star" x="151" y="327"/>
+    <use href="#star" x="313" y="316"/>
+    <use href="#star" x="500" y="399"/>
+    <path stroke="#c98912" stroke-width="4" d="M96 142h.1M183 35h.1M324 172h.1M488 103h.1M88 365h.1M200 275h.1M442 240h.1M349 390h.1"/>
+  </g>
+</svg>
