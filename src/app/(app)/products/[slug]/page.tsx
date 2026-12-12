@@ -144,7 +144,7 @@ async function ProductContent({ params }: Args) {
         }}
         type="application/ld+json"
       />
-      <div className="container max-w-7xl pt-10 pb-20" data-testid="product-page-shell">
+      <div className="product-page container max-w-7xl pt-10 pb-20" data-testid="product-page-shell">
         <Link
           href="/shop"
           className="group inline-flex items-center gap-2 text-[10px] uppercase tracking-widest text-neutral-500 hover:text-neutral-950 dark:hover:text-neutral-50 transition-colors duration-300 mb-8 font-mono"
