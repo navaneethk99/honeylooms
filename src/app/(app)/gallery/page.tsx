@@ -93,7 +93,7 @@ export default async function GalleryPage() {
   )
 
   return (
-    <div className="bg-[#D9A322] text-foreground">
+    <div className="bg-background text-foreground">
       <GalleryUploadShortcut />
 
       <section className="container placeholder-yellow-100 py-15 md:py-15">
@@ -101,10 +101,10 @@ export default async function GalleryPage() {
           {/*<p className="mb-4 font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
             Honeylooms in the wild
           </p>*/}
-          <div className="text-4xl font-dream-orphanage font-semibold tracking-[0.035em] md:text-6xl text-white">
+          <div className="text-4xl font-dream-orphanage font-semibold tracking-[0.035em] md:text-6xl text-primary">
             Honeylooms in the wild!
           </div>
-          <p className="mt-5 text-xl font-dream-orphanage text-white">
+          <p className="mt-5 text-xl font-dream-orphanage text-foreground">
             A living collage of the people, places, and little moments that make Honeylooms yours.
           </p>
         </div>

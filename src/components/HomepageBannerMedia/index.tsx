@@ -1,7 +1,7 @@
 'use client'
 
 import useEmblaCarousel from 'embla-carousel-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type Props = {
   banners: Array<{
@@ -44,7 +44,6 @@ function BannerImage({
 }
 
 export function HomepageBannerMedia({ banners }: Props) {
-  const bannerRef = useRef<HTMLDivElement>(null)
   const [carouselRef, carouselApi] = useEmblaCarousel({
     loop: true,
     breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } },
@@ -52,28 +51,6 @@ export function HomepageBannerMedia({ banners }: Props) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   const activeDelay = banners[activeIndex]?.rotationDelay ?? 5
-
-  useEffect(() => {
-    const section = bannerRef.current?.closest('section')
-    const header = document.querySelector('.site-header')
-    if (!section || !header) return
-
-    const updateHeight = () => {
-      const headerHeight = section.getBoundingClientRect().top + window.scrollY
-      section.style.setProperty('--homepage-header-height', `${headerHeight}px`)
-    }
-
-    updateHeight()
-    const observer = new ResizeObserver(updateHeight)
-    observer.observe(header)
-    // The promo bar sits immediately before the navbar when enabled.
-    if (header.previousElementSibling) observer.observe(header.previousElementSibling)
-
-    return () => {
-      observer.disconnect()
-      section.style.removeProperty('--homepage-header-height')
-    }
-  }, [])
 
   useEffect(() => {
     if (!carouselApi) return
@@ -118,7 +95,6 @@ export function HomepageBannerMedia({ banners }: Props) {
       aria-label="Homepage banners"
       aria-roledescription="carousel"
       className="absolute inset-0 overflow-hidden bg-[#24231f]"
-      ref={bannerRef}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {banners.map((banner, index) => (

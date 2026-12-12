@@ -16,6 +16,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { LottiePrefetcher } from '@/components/LottiePrefetcher'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import './globals.css'
+import './christmas.css'
 
 const editorialFont = Fraunces({
   axes: ['opsz', 'SOFT', 'WONK'],

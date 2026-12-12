@@ -1,0 +1,323 @@
+@font-face {
+  font-family: 'Merry Christmas';
+  src: url('/fonts/Merry-Christmas-BF68be5c8643f7a.otf') format('opentype');
+  font-display: swap;
+}
+
+html:root {
+  --snow: #fffcf5;
+  --pine: #07513e;
+  --berry: #bd0b23;
+  --background: var(--snow);
+  --foreground: #20392e;
+  --primary: var(--berry);
+  --secondary: #e6efe8;
+  --secondary-foreground: var(--pine);
+  --accent: #faebdb;
+  --accent-foreground: var(--pine);
+  --ring: var(--pine);
+  --card: #fff7ea;
+  --border: #ded6c6;
+}
+
+.festive-promo,
+footer.site-footer {
+  background: var(--pine) url('/snow.svg') repeat;
+}
+.festive-promo {
+  background-image: none;
+}
+.festive-promo span {
+  color: #ffda8b;
+}
+footer.site-footer {
+  border-top: 5px solid;
+  border-image: repeating-linear-gradient(120deg, var(--berry) 0 9px, white 9px 18px) 5;
+  background-blend-mode: soft-light;
+}
+
+header.site-header {
+  background: #b40923;
+  color: var(--snow);
+  border-bottom: 1px solid #ffdf9555;
+}
+.site-header .header-logo {
+  filter: brightness(0) invert(1);
+}
+.site-header .navLink.navLink,
+.site-header .header-menu-trigger {
+  color: var(--snow);
+}
+.site-header .header-primary-nav .navLink::after {
+  background: #ffda8b;
+}
+.site-header .header-actions,
+.site-header .header-menu-trigger {
+  border-color: #ffffff66;
+  border-radius: 2rem;
+}
+.site-header .header-actions .navLink {
+  border-color: #ffffff66;
+  border-radius: 2rem;
+}
+.site-header .header-actions .navLink:hover {
+  background: #ffffff25;
+}
+
+.christmas {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5vw;
+  padding: 3.5rem 4% 2rem;
+  color: var(--snow);
+  background: radial-gradient(ellipse at 60% 45%, #eb2526, #b40923 78%);
+}
+.christmas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('/snow.svg');
+  mask-image: radial-gradient(ellipse 25% 47% at 28% 47%, transparent 55%, black);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .christmas::before {
+    animation: snowfall 32s linear infinite;
+  }
+}
+@keyframes snowfall {
+  to {
+    background-position: 0 290px;
+  }
+}
+.christmas > svg {
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+  height: 19%;
+  z-index: -1;
+}
+.christmas-art {
+  width: min(44vw, 69svh, 700px);
+  height: auto;
+  filter: drop-shadow(0 7px 4px #54091924);
+}
+.christmas-copy {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.christmas h1 {
+  font:
+    400 min(10vw, 16svh, 160px)/0.9 'Merry Christmas',
+    var(--font-chopin-script),
+    cursive;
+}
+.christmas p {
+  margin: 2rem auto 1.6rem;
+  font-size: clamp(0.9rem, 1.25vw, 1.2rem);
+}
+.christmas a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.95rem 2.15rem;
+  gap: 0.85rem;
+  background: var(--snow);
+  color: var(--berry);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  border-radius: 2rem;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.christmas a:hover {
+  background: var(--pine);
+  color: white;
+}
+@media (max-width: 767px) {
+  .christmas {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2.5rem 1rem 1rem;
+  }
+  .christmas-copy {
+    margin: 0;
+  }
+  .christmas h1 {
+    font-size: min(18vw, 100px);
+  }
+  .christmas p {
+    margin: 1.3rem auto 1rem;
+  }
+  .christmas-art {
+    width: min(85vw, 46svh, 400px);
+  }
+  .christmas > svg {
+    height: 10%;
+  }
+  .christmas::before {
+    mask-image: radial-gradient(ellipse 48% 26% at 50% 25%, transparent 57%, black);
+  }
+}
+
+.christmas h1 span {
+  display: block;
+  color: #ffe5a4;
+  font:
+    400 1.07em/0.88 var(--font-chopin-script),
+    serif;
+  transform: rotate(-6deg);
+  margin-bottom: 0.13em;
+}
+.site-header .header-actions .navLink + .navLink {
+  border-radius: 0 2rem 2rem 0;
+}
+.site-header .header-actions .navLink:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+body:not(:has(.home-page)) .site-header {
+  background-image: url('/snow.svg');
+  background-blend-mode: soft-light;
+  border-bottom: 3px solid #e5b860;
+}
+
+main.bg-white,
+main .bg-white,
+[data-slot='sheet-content'],
+[data-slot='dialog-content'] {
+  background-color: var(--snow);
+}
+main.text-black,
+main .text-\[\#24231f\] {
+  color: var(--foreground);
+}
+main h1:not(.christmas h1, .sr-only, .text-white),
+.home-page h2,
+.checkout h2,
+[data-slot='sheet-title'],
+.empty-checkout p {
+  color: var(--pine);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+main h1:not(.christmas h1, .sr-only, .text-white, .whitespace-nowrap)::after,
+.home-page h2::after,
+.order-summary h2::after,
+[data-slot='sheet-title']::after {
+  content: '';
+  display: inline-block;
+  background: url('/holly.svg') center/contain no-repeat;
+  width: 1.25em;
+  height: 0.9em;
+  margin-left: 0.35em;
+}
+main aside header {
+  background-color: var(--pine);
+  background-image: url('/snow.svg');
+  background-blend-mode: soft-light;
+}
+main aside header h2::after {
+  content: ' ✦';
+  color: #ffda8b;
+}
+main .order-summary,
+[data-slot='sheet-header'] {
+  background-image: none;
+  background-color: #fff7e9;
+  border-top: 5px solid var(--pine);
+}
+main .order-summary {
+  border-radius: 1rem;
+}
+[data-slot='sheet-header'] {
+  padding: 1.5rem;
+}
+[data-slot='sheet-title'] {
+  font-size: 1.65rem;
+}
+main a[href^='/products/'] h3 {
+  color: var(--pine);
+}
+main a[href^='/products/']:hover h3,
+main a.underline {
+  color: var(--berry);
+}
+
+main .bg-\[\#D9A322\].text-white,
+main .bg-\[\#302F29\],
+main .bg-\[\#24231f\].text-white {
+  background-color: var(--pine);
+}
+main input:not([type='radio'], [type='checkbox']),
+main textarea,
+[data-slot='sheet-content'] input {
+  border-radius: 0.55rem;
+  background-color: white;
+}
+main :is(input, textarea):focus {
+  border-color: var(--pine);
+}
+main :is(input, select) {
+  accent-color: var(--pine);
+}
+
+:is(main, [role='dialog'])
+  :is(button, a, span):is(
+    .bg-primary,
+    .bg-\[\#24231f\],
+    .bg-\[\#24231F\],
+    .bg-\[\#D9A322\],
+    .bg-neutral-950
+  ),
+.empty-checkout a {
+  background-color: var(--berry);
+  border-color: var(--berry);
+  color: white;
+  border-radius: 2rem;
+}
+:is(main, [role='dialog'])
+  :is(button, a, span):is(
+    .bg-primary,
+    .bg-\[\#24231f\],
+    .bg-\[\#24231F\],
+    .bg-\[\#D9A322\],
+    .bg-neutral-950
+  ):hover:not(:disabled),
+.empty-checkout a:hover {
+  background-color: var(--pine);
+  border-color: var(--pine);
+}
+.empty-checkout::before {
+  content: '';
+  display: block;
+  height: clamp(12rem, 33vh, 22rem);
+  background: url('/christmas.webp') center/contain no-repeat;
+}
+.empty-checkout p {
+  font-size: 2rem;
+  margin: 1.5rem auto;
+}
+.empty-checkout a {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+}
+
+/* Keep one continuous print behind the page, with solid panels for controls and summaries. */
+main.bg-white,
+[data-slot='sheet-content'],
+[data-slot='dialog-content'] {
+  background-image: url('/christmas-pattern.svg');
+  background-size: clamp(360px, 48vw, 540px) auto;
+}
+main > :is(.bg-white, .bg-background),
+main .home-page > section.bg-white,
+main .checkout.bg-white {
+  background-color: transparent;
+}

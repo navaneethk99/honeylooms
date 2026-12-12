@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="290" viewBox="0 0 420 290" fill="#fff9e9">
+  <path d="M40 50h.1M93 198h.1M311 79h.1M211 259h.1M175 112h.1M358 219h.1" stroke="#fff" stroke-linecap="round" stroke-width="3.6"/>
+  <path d="M19 247h.1M387 161h.1M244 125h.1M304 248h.1M126 18h.1M141 162h.1M215 51h.1M396 20h.1M79 88h.1M299 156h.1M281 21h.1M35 155h.1M178 237h.1M230 206h.1" stroke="#fff" stroke-linecap="round" stroke-width="2" opacity=".8"/>
+  <defs><path id="sparkle" fill="#ffda8b" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10"/></defs>
+  <use href="#sparkle" x="121" y="71"/><use href="#sparkle" transform="translate(324 187) scale(.65)"/>
+</svg>
