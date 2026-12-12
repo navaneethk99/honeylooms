@@ -19,9 +19,10 @@ import React, { useEffect, useRef, useState } from 'react'
 
 interface Props {
   menu: Header['navItems']
+  onMenuClick: React.MouseEventHandler<HTMLUListElement>
 }
 
-export function MobileMenu({ menu }: Props) {
+export function MobileMenu({ menu, onMenuClick }: Props) {
   const { user } = useAuth()
 
   const [isOpen, setIsOpen] = useState(false)
@@ -64,7 +65,11 @@ export function MobileMenu({ menu }: Props) {
         <div className="flex min-h-0 flex-1 flex-col">
           <div className="overflow-y-auto py-5">
             {menu?.length ? (
-              <ul className="flex w-full flex-col gap-2" onClick={closeMobileMenu}>
+              <ul
+                className="flex w-full flex-col gap-2"
+                onClickCapture={onMenuClick}
+                onClick={closeMobileMenu}
+              >
                 {menu.map((item) => (
                   <li key={item.id}>
                     <CMSLink

@@ -14,6 +14,7 @@ import { HomepageCategoryReveal } from '@/components/HomepageCategoryReveal'
 import { HomepageSectionReveal } from '@/components/HomepageSectionReveal'
 import { InstagramReels } from '@/components/InstagramReels'
 import { Media } from '@/components/Media'
+import { ShopNowLink } from '@/components/SleighBells'
 import { PromoPopup } from '@/components/PromoPopup'
 import type {
   Category,
@@ -156,9 +157,9 @@ async function HomePageContent() {
             <span>Merry</span> <span className="christmas-word">Christmas</span>
           </h1>
           <p>Give the gift of handcrafted Indian fashion.</p>
-          <Link href="/shop">
+          <ShopNowLink>
             Shop now <ArrowUpRight aria-hidden="true" size={18} />
-          </Link>
+          </ShopNowLink>
         </div>
         <Image
           className="christmas-art"
@@ -219,13 +220,10 @@ async function HomePageContent() {
         <section className="relative h-[75svh] min-h-96 w-full overflow-hidden">
           <HomepageBannerMedia banners={homepageBanners} />
           <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center px-5">
-            <Link
-              className="inline-flex min-h-12 items-center justify-center gap-3 border border-[#24231f] bg-[#24231f] px-8 py-3 text-sm uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-white hover:text-[#24231f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-              href="/shop"
-            >
+            <ShopNowLink className="inline-flex min-h-12 items-center justify-center gap-3 border border-[#24231f] bg-[#24231f] px-8 py-3 text-sm uppercase tracking-[0.14em] text-white shadow-md transition-colors hover:bg-white hover:text-[#24231f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               Shop now
               <ArrowUpRight aria-hidden="true" className="size-4" />
-            </Link>
+            </ShopNowLink>
           </div>
         </section>
       ) : null}

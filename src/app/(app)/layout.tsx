@@ -14,6 +14,7 @@ import React from 'react'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { LottiePrefetcher } from '@/components/LottiePrefetcher'
+import { SleighBells } from '@/components/SleighBells'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import './globals.css'
 import './christmas.css'
@@ -141,6 +142,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preload" href="/Cat.lottie" as="fetch" crossOrigin="anonymous" />
       </head>
       <body>
+        <SleighBells />
         <Providers>
           <React.Suspense fallback={null}>
             <SmoothScroll />

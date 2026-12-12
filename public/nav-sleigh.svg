@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 22" fill="#ffdf90" stroke="#ffdf90" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Santa, sack and sleigh -->
+  <path d="M4 12Q2 8 7 6L6 4l4 1-1 1q4 2 3 6zm8 0q-1-4 4-6l4 3 4-1-1 2-4 1v2z"/>
+  <path d="M12 5q3-7 8 0l-1 1 2 1-2 2-4-3 1-2z"/>
+  <circle cx="12" cy="5" r="1"/>
+  <path d="M1 10q4-1 6 2h13q5 0 7-3-1 8-9 8H9q-4 0-5-4z"/>
+  <g fill="none" stroke-width="1.6">
+    <path d="M10 17l-2 3m11-3 2 3M3 20h21q6 0 6-4 0-2-2-1"/>
+    <path d="M24 9q10 5 23-1" stroke-width="1"/>
+  </g>
+  <!-- Leaping reindeer -->
+  <path d="M39 10l-4-2q0 3 5 4 6 3 11-2l2-4q5 2 5-1l-5-2-5 4q-4-1-9 3z"/>
+  <path fill="none" stroke-width="1.7" d="M41 11l-3 4-6 2m11-6-2 4-4 4m11-9 6-1 6 3m-12-1 6 2 1 4M53 4l-4-1-2-2m5 2-1-2"/>
+</svg>

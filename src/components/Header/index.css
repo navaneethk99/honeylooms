@@ -27,6 +27,7 @@
 }
 
 .header-primary-nav {
+  position: relative;
   display: flex;
   min-width: 0;
   align-items: center;
@@ -44,28 +45,6 @@
   font-weight: 450;
   letter-spacing: 0.02em;
   line-height: 1;
-}
-
-.header-primary-nav .navLink::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-  background: #24231f;
-  content: '';
-  transform: scaleX(0);
-  transition: transform 250ms ease;
-}
-
-.header-primary-nav .navLink:hover,
-.header-primary-nav .navLink.active {
-  color: #24231f;
-}
-
-.header-primary-nav .navLink:hover::after,
-.header-primary-nav .navLink.active::after {
-  transform: scaleX(1);
 }
 
 .header-actions {

@@ -48,8 +48,48 @@ header.site-header {
 .site-header .header-menu-trigger {
   color: var(--snow);
 }
-.site-header .header-primary-nav .navLink::after {
-  background: #ffda8b;
+.header-primary-nav::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 3.25rem;
+  height: 1.125rem;
+  background: url('/nav-sleigh.svg') center / contain no-repeat;
+  transform: translateX(calc(var(--sleigh-x, -100vw) - 50%));
+  pointer-events: none;
+}
+.header-primary-nav:not(:has([aria-current]))::after {
+  display: none;
+}
+@media (forced-colors: none) {
+  .site-header .header-primary-nav .navLink {
+    /* Slide the ivory cover away while the stripes move underneath it. */
+    background-image:
+      linear-gradient(var(--snow), var(--snow)),
+      repeating-linear-gradient(125deg, white 0 4px, #ff5055 4px 7px);
+    background-repeat: no-repeat;
+    background-size: 200% 100%, calc(100% + 14px) 100%;
+    background-position: 0 0, 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .site-header .header-primary-nav .navLink:is(:hover, :focus-visible) {
+    background-position: -100% 0, 0 0;
+    -webkit-text-stroke: 0.025em white;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header-primary-nav .navLink {
+    transition:
+      background-position 400ms ease-in-out,
+      -webkit-text-stroke-color 400ms ease-in-out,
+      -webkit-text-stroke-width 400ms ease-in-out;
+  }
+  .header-primary-nav::after {
+    transition: transform 550ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
 }
 .site-header .header-actions,
 .site-header .header-menu-trigger {
@@ -182,8 +222,6 @@ header.site-header {
   border-bottom-right-radius: 0;
 }
 body:not(:has(.home-page)) .site-header {
-  background-image: url('/snow.svg');
-  background-blend-mode: soft-light;
   border-bottom: 3px solid #e5b860;
 }
 
@@ -336,4 +374,62 @@ main .checkout.bg-white {
   background: url('/santa-hat.svg') center / contain no-repeat;
   filter: drop-shadow(0 0.018em 0.018em #6a021954);
   pointer-events: none;
+}
+
+/* The display face is all caps. Keep prose and currency in the body face. */
+.site-header .header-primary-nav .navLink,
+.mobile-menu-panel :is(a, h2, [data-slot='sheet-title']),
+.shop-filters :is(h2, h3, button),
+main .product-page :is(h1, h2, dt, dd button, button[type='submit']),
+.product-page > a {
+  font-family: 'Merry Christmas', var(--font-geist-sans), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  /* This single-weight face needs a fine background-colored stroke to lighten its stems. */
+  -webkit-text-stroke: 0.045em var(--snow);
+}
+
+.site-header .header-primary-nav .navLink {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  -webkit-text-stroke: 0.055em #b40923;
+}
+.shop-filters h2,
+main .product-page :is(dd button.bg-neutral-950, button[type='submit']:enabled):hover {
+  -webkit-text-stroke-color: var(--pine);
+}
+.mobile-menu-panel a.bg-primary,
+main .product-page :is(dd button.bg-neutral-950, button[type='submit']:enabled) {
+  -webkit-text-stroke-color: var(--berry);
+}
+@media (min-width: 768px) {
+  .shop-filters > button {
+    -webkit-text-stroke-color: var(--pine);
+  }
+}
+.shop-filters h2 {
+  font-size: 1.6rem;
+}
+.shop-filters h3,
+.product-page dt {
+  color: var(--pine);
+  font-size: 1rem;
+}
+.shop-filters button,
+.product-page dd button,
+.product-page > a {
+  font-size: 0.9375rem;
+}
+.shop-filters > button {
+  font-size: 0.8125rem;
+}
+.product-page h1 {
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  line-height: 1.05;
+}
+.product-page button[type='submit'] {
+  font-size: 1.125rem;
+}
+.shop-filters button .truncate {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
